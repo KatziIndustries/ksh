@@ -2,5 +2,5 @@
 
 void print_prompt(char *ps1)
 {
-    printf("$ ");
+    printf(ps1);
 }
