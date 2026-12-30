@@ -55,6 +55,12 @@ int parser(char *input)
     args[argc] = NULL;
 
     // shell builtins
+    if (strcmp(args[0], "cd") == 0) {
+        // change directory
+        chdir(args[1]);
+        return 1;
+    }
+
     if (strcmp(args[0], "exit") == 0) {
         return 0;
     }
@@ -89,9 +95,24 @@ int parser(char *input)
         return 1;
     }
 
-    if (strcmp(args[0], "cd") == 0) {
-        // change directory
-        chdir(args[1]);
+    if (strcmp(args[0], "source") == 0) {
+        FILE *fptr;
+
+        fptr = fopen(args[1], "r");
+
+        if (fptr == NULL) {
+            return 1;
+        }
+
+        char line[1024];
+
+        while (fgets(line, sizeof(line), fptr) != NULL) {
+            line[strcspn(line, "\r\n")] = '\0';
+            parser(line);
+        }
+
+        fclose(fptr);
+
         return 1;
     }
 
