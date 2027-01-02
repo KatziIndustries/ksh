@@ -2,6 +2,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <pwd.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "parser.h"
@@ -10,13 +11,17 @@ int loadconfig(void)
 {
     struct passwd *pw = getpwuid(getuid());
 
-    char *homedir = pw->pw_dir;
+    char *homedir = malloc(128);
+
+    strcpy(homedir, pw->pw_dir);
 
     strcat(homedir,"/.kshrc");
 
     FILE *fptr;
 
-    fptr = fopen(homedir, "r"); 
+    fptr = fopen(homedir, "r");
+
+    free(homedir);
 
     if (fptr == NULL) {
         return 1;
