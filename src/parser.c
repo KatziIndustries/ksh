@@ -54,6 +54,9 @@ int parser(char *input)
 
     args[argc] = NULL;
 
+    if (args[0] == NULL)
+        return 1;
+
     // shell builtins
     if (strcmp(args[0], "cd") == 0) {
         // change directory
